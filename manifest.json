@@ -1,0 +1,17 @@
+
+{
+  "id": "/",
+  "name": "İT Lüğəti",
+  "short_name": "İT Lüğəti",
+  "description": "İT terminlərinin Azərbaycan dilində izahlı lüğəti",
+  "lang": "az",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1457d9",
+  "theme_color": "#1457d9",
+  "icons": [
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
