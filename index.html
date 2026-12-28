@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İT Lüğəti</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#1457d9">
+<meta name="claude:search" content="İT terminlərinin Azərbaycan dilində izahlı lüğəti. Termin axtarmaq, kateqoriyaya görə süzmək və seçilmişlərə əlavə etmək olar. IT dictionary and glossary in Azerbaijani.">
+<style>
+:root{--bg:#f3f7fb;--ink:#102033;--mut:#55677d;--acc:#1457d9;--on:#fff;--line:#ccd8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1724;--ink:#e5eefa;--mut:#9db0c8;--acc:#7fb0ff;--on:#0a1a33;--line:#26364c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1724;--ink:#e5eefa;--mut:#9db0c8;--acc:#7fb0ff;--on:#0a1a33;--line:#26364c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header,main{max-width:640px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-top:16px;padding-bottom:10px;border-bottom:2px solid var(--acc)}
+h1{font-size:1.6rem}
+input{width:100%;margin:10px 0;padding:12px 14px;font:inherit;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+nav{display:flex;gap:8px;overflow-x:auto}
+button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;white-space:nowrap}
+nav button[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+article{padding:14px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:8px}
+h2{font:700 1.1rem ui-monospace,monospace;color:var(--acc)}
+small{color:var(--mut)}
+.star{border:0;color:var(--acc);font-size:1.5rem;line-height:1;padding:0 4px}
+main{padding-top:10px;padding-bottom:32px}
+</style>
+</head>
+<body>
+<header>
+<h1>İT Lüğəti</h1>
+<input id="q" type="search" placeholder="Termin axtarın" aria-label="Termin axtarın">
+<nav id="nav"></nav>
+</header>
+<main id="list"></main>
+<script>
+// Yeni termin: Termin|Kateqoriya|İzah
+const DATA = `
+IP ünvanı|Şəbəkə|Şəbəkədəki cihazı tanıdan rəqəmsal ünvan.
+DNS|Şəbəkə|Sayt adlarını IP ünvanına çevirən sistem.
+Router|Şəbəkə|Şəbəkələr arasında məlumat paketlərini yönləndirən cihaz.
+HTTPS|Şəbəkə|Brauzer və server arasında şifrlənmiş məlumat mübadiləsi protokolu.
+LAN|Şəbəkə|Ev və ya ofis kimi kiçik ərazini əhatə edən lokal şəbəkə.
+Server|Şəbəkə|Başqa cihazlara xidmət və ya məlumat verən kompüter və ya proqram.
+Protokol|Şəbəkə|Cihazların bir-biri ilə necə əlaqə quracağını müəyyən edən qaydalar.
+API|Proqramlaşdırma|Proqramların bir-biri ilə əlaqə qurmasını təmin edən interfeys.
+Alqoritm|Proqramlaşdırma|Məsələni həll etmək üçün ardıcıl addımlar.
+Bug|Proqramlaşdırma|Proqramın səhv və ya gözlənilməz işləməsinə səbəb olan xəta.
+Debug|Proqramlaşdırma|Proqramdakı xətanı tapıb aradan qaldırmaq prosesi.
+Kompilyator|Proqramlaşdırma|Yazılmış kodu icra oluna bilən formaya çevirən proqram.
+Dəyişən|Proqramlaşdırma|Proqramda dəyər saxlamaq üçün adlandırılmış yaddaş yeri.
+Git|Proqramlaşdırma|Koddakı dəyişiklikləri izləyən versiya nəzarət sistemi.
+Framework|Proqramlaşdırma|Proqram qurmaq üçün hazır struktur və alətlər toplusu.
+Verilənlər bazası|Proqramlaşdırma|Məlumatın nizamlı saxlandığı və sorğulandığı sistem.
+Firewall|Təhlükəsizlik|Şəbəkə trafikini qaydalara görə süzən qoruyucu sistem.
+VPN|Təhlükəsizlik|İnternet üzərindən şifrlənmiş bağlantı yaradan texnologiya.
+Fişinq|Təhlükəsizlik|Saxta mesaj və ya saytla parol və kart məlumatını oğurlamaq cəhdi.
+Şifrləmə|Təhlükəsizlik|Məlumatı yalnız açarı olanın oxuya biləcəyi formaya salmaq.
+Malware|Təhlükəsizlik|Cihaza zərər vurmaq və ya məlumat oğurlamaq üçün yazılmış proqram.
+2FA|Təhlükəsizlik|Paroldan əlavə ikinci təsdiq tələb edən giriş üsulu.
+CPU|Aparat|Proqram əmrlərini icra edən mərkəzi prosessor.
+RAM|Aparat|İşləyən proqramların müvəqqəti saxlandığı operativ yaddaş.
+SSD|Aparat|Fləş yaddaşdan istifadə edən sürətli daimi yaddaş qurğusu.
+GPU|Aparat|Qrafika və paralel hesablamalar üçün prosessor.
+Əməliyyat sistemi|Ümumi|Aparatı idarə edən və proqramları işlədən əsas proqram təminatı.
+Bulud (Cloud)|Ümumi|İnternet vasitəsilə uzaq serverlərin resurslarından istifadə.
+Keş (Cache)|Ümumi|Tez-tez lazım olan məlumatın sürətli əlçatan müvəqqəti surəti.
+Backup|Ümumi|Məlumat itərsə bərpa etmək üçün saxlanılan ehtiyat nüsxə.
+`.split('\n').filter(l => l.includes('|')).map(l => l.split('|'))
+ .sort((a, b) => a[0].localeCompare(b[0], 'az'));
+
+const FAV = '★ Seçilmişlər';
+const $ = id => document.getElementById(id);
+// Azərbaycan hərfləri olmayan klaviatura ilə də axtarış işləsin
+const fold = s => s.replace(/[İIı]/g, 'i').toLowerCase()
+  .replace(/[əöüşçğ]/g, c => 'eouscg'['əöüşçğ'.indexOf(c)]);
+let cat = 'Hamısı', fav = [];
+try { fav = JSON.parse(localStorage.getItem('fav')) || []; } catch (e) {}
+
+function render() {
+  const s = fold($('q').value.trim());
+  const rows = DATA
+    .filter(([t, c, d]) => (cat === 'Hamısı' || (cat === FAV ? fav.includes(t) : c === cat)) && fold(t + ' ' + d).includes(s))
+    .sort((a, b) => fold(b[0]).includes(s) - fold(a[0]).includes(s));
+  const empty = cat === FAV && !s ? 'Termini bura əlavə etmək üçün ulduza toxunun.' : 'Tapılmadı. Başqa söz yoxlayın.';
+  $('list').innerHTML = `<small>${rows.length} termin</small>` + (rows.map(([t, c, d]) =>
+    `<article><div class="top"><h2>${t}</h2><button class="star" data-t="${t}" aria-label="Seçilmiş" aria-pressed="${fav.includes(t)}">${fav.includes(t) ? '★' : '☆'}</button></div><p>${d}</p><small>${c}</small></article>`
+  ).join('') || `<p>${empty}</p>`);
+}
+
+$('nav').innerHTML = ['Hamısı', FAV, ...new Set(DATA.map(d => d[1]).sort())]
+  .map(c => `<button aria-pressed="${c === cat}">${c}</button>`).join('');
+$('nav').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  cat = b.textContent;
+  [...$('nav').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+};
+$('list').onclick = e => {
+  const t = e.target.dataset.t;
+  if (!t) return;
+  fav = fav.includes(t) ? fav.filter(x => x !== t) : [...fav, t];
+  try { localStorage.setItem('fav', JSON.stringify(fav)); } catch (e) {}
+  render();
+};
+$('q').oninput = render;
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
