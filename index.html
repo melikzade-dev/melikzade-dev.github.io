@@ -29,11 +29,24 @@ h2{font:700 1.1rem ui-monospace,monospace;color:var(--acc)}
 small{color:var(--mut)}
 .star{border:0;color:var(--acc);font-size:1.5rem;line-height:1;padding:0 4px}
 main{padding-top:10px;padding-bottom:32px}
+header{background:linear-gradient(135deg,#1457d9,#6d28d9);color:#fff;border:0;border-radius:0 0 22px 22px;padding-bottom:14px}
+body::before{background:#1457d9}
+[hidden]{display:none!important}
+input{background:#fff;color:#102033;border:0;border-radius:14px}
+nav button,#tq{color:#fff;border-color:#ffffff66;border-radius:99px}
+nav button[aria-pressed="true"]{background:#fff;color:#1457d9;border-color:#fff}
+#tq{float:right}
+article{--c:hsl(var(--h) 70% 52%);border:0;border-left:5px solid var(--c);border-radius:14px;padding:14px;margin-top:12px;background:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.tag{color:var(--c);font-weight:700}
+.day{margin:6px 0 14px;padding:18px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#0f766e,#1457d9)}
+.day h2,.day small{color:#fff}
+.opt{display:block;width:100%;margin-top:10px;padding:14px;text-align:left;white-space:normal}
+.opt.ok{background:#15803d;color:#fff}.opt.no{background:#b91c1c;color:#fff}
 </style>
 </head>
 <body>
 <header>
-<h1>İT Lüğəti</h1>
+<button id="tq">🎯 Özünü sına</button><h1>İT Lüğəti</h1>
 <input id="q" type="search" placeholder="Termin axtarın" aria-label="Termin axtarın">
 <nav id="nav"></nav>
 </header>
@@ -71,6 +84,107 @@ GPU|Aparat|Qrafika və paralel hesablamalar üçün prosessor.
 Bulud (Cloud)|Ümumi|İnternet vasitəsilə uzaq serverlərin resurslarından istifadə.
 Keş (Cache)|Ümumi|Tez-tez lazım olan məlumatın sürətli əlçatan müvəqqəti surəti.
 Backup|Ümumi|Məlumat itərsə bərpa etmək üçün saxlanılan ehtiyat nüsxə.
+TCP|Şəbəkə|Məlumatın itkisiz və ardıcıl çatmasını təmin edən protokol.
+UDP|Şəbəkə|Sürətli, amma çatdırılmaya zəmanət verməyən protokol.
+DHCP|Şəbəkə|Cihazlara avtomatik IP ünvanı verən protokol.
+Port|Şəbəkə|Kompüterdə konkret xidməti tanıdan rəqəm.
+Switch|Şəbəkə|Lokal şəbəkədə cihazları birləşdirən cihaz.
+MAC ünvanı|Şəbəkə|Şəbəkə kartının fiziki ünvanı.
+WAN|Şəbəkə|Böyük əraziləri əhatə edən şəbəkə.
+Ping|Şəbəkə|Cihazla əlaqəni və gecikməni yoxlayan əmr.
+Latency|Şəbəkə|Məlumatın çatmasındakı gecikmə.
+FTP|Şəbəkə|Fayl ötürmə protokolu.
+SSH|Şəbəkə|Uzaq kompüterə şifrlənmiş qoşulma protokolu.
+Subnet|Şəbəkə|Böyük şəbəkənin kiçik hissəsi.
+Funksiya|Proqramlaşdırma|Müəyyən işi görən, təkrar çağırılan kod bloku.
+Dövr (Loop)|Proqramlaşdırma|Kodun bir neçə dəfə təkrar icrası.
+Massiv (Array)|Proqramlaşdırma|Ardıcıl saxlanılan elementlər toplusu.
+Şərt (if)|Proqramlaşdırma|Şərtə görə fərqli kod icra edən konstruksiya.
+Sinif (Class)|Proqramlaşdırma|Obyektlərin yaradıldığı şablon.
+Obyekt|Proqramlaşdırma|Məlumat və metodları birləşdirən vahid.
+OOP|Proqramlaşdırma|Proqramı obyektlər üzərində quran yanaşma.
+İnterpretator|Proqramlaşdırma|Kodu icra zamanı oxuyub işlədən proqram.
+IDE|Proqramlaşdırma|Kod yazmaq, yoxlamaq və işə salmaq üçün mühit.
+Sintaksis|Proqramlaşdırma|Proqramlaşdırma dilinin yazılış qaydaları.
+Rekursiya|Proqramlaşdırma|Funksiyanın özünü çağırması.
+Stack|Proqramlaşdırma|Son gələnin birinci çıxdığı struktur.
+Queue|Proqramlaşdırma|Birinci gələnin birinci çıxdığı struktur.
+Commit|Proqramlaşdırma|Dəyişikliyin Git tarixçəsinə qeyd edilməsi.
+SDK|Proqramlaşdırma|Platforma üçün proqram hazırlama dəsti.
+HTML|Web|Veb səhifənin strukturunu quran işarələmə dili.
+CSS|Web|Səhifənin görünüşünü tərtib edən dil.
+JavaScript|Web|Səhifəni interaktiv edən proqramlaşdırma dili.
+Frontend|Web|Tətbiqin istifadəçinin gördüyü hissəsi.
+Backend|Web|Serverdə işləyən məntiq və məlumat hissəsi.
+URL|Web|İnternetdə resursun ünvanı.
+Domen|Web|Saytın yadda qalan adı.
+Hosting|Web|Sayt fayllarını serverdə saxlama xidməti.
+Cookie|Web|Saytın brauzerdə saxladığı kiçik məlumat.
+REST|Web|HTTP üzərində API qurma üslubu.
+JSON|Web|Məlumat mübadiləsi üçün yüngül mətn formatı.
+PWA|Web|Tətbiq kimi quraşdırıla bilən veb sayt.
+SQL|Verilənlər bazası|Verilənlər bazasına sorğu dili.
+NoSQL|Verilənlər bazası|Cədvəl modeli ilə məhdudlaşmayan çevik bazalar.
+Cədvəl (Table)|Verilənlər bazası|Sətir və sütunlardan ibarət struktur.
+Primary key|Verilənlər bazası|Cədvəldə hər sətri unikal tanıdan açar.
+İndeks|Verilənlər bazası|Axtarışı sürətləndirən köməkçi struktur.
+Query|Verilənlər bazası|Bazadan məlumat istəyən və ya dəyişən sorğu.
+Antivirus|Təhlükəsizlik|Zərərli proqramları tapıb zərərsizləşdirən proqram.
+Ransomware|Təhlükəsizlik|Faylları şifrləyib pul tələb edən zərərli proqram.
+DDoS|Təhlükəsizlik|Serveri çoxlu sorğu ilə sıradan çıxaran hücum.
+Trojan|Təhlükəsizlik|Faydalı proqram kimi görünən zərərli proqram.
+Hash|Təhlükəsizlik|Məlumatdan alınan, geri çevrilməyən sabit uzunluqlu dəyər.
+Autentifikasiya|Təhlükəsizlik|İstifadəçinin kim olduğunu yoxlamaq.
+Avtorizasiya|Təhlükəsizlik|İstifadəçiyə nəyə icazə verildiyini müəyyən etmək.
+SQL injection|Təhlükəsizlik|Sorğuya zərərli kod yeridən hücum.
+XSS|Təhlükəsizlik|Sayta zərərli skript yeridən hücum.
+Ana plata|Aparat|Komponentlərin qoşulduğu əsas lövhə.
+HDD|Aparat|Fırlanan disklərdə məlumat saxlayan yaddaş.
+BIOS/UEFI|Aparat|Kompüter yananda sistemi başladan proqram.
+Driver|Aparat|Sistemin aparatla işləməsini təmin edən proqram.
+USB|Aparat|Cihazları qoşmaq üçün universal interfeys.
+Bit|Aparat|Məlumatın ən kiçik vahidi: 0 və ya 1.
+Bayt|Aparat|8 bitdən ibarət ölçü vahidi.
+Machine Learning|Süni intellekt|Kompüterin məlumat nümunələrindən öyrənməsi.
+Neyron şəbəkə|Süni intellekt|Beyindən ilhamlanan qatlı hesablama modeli.
+Deep Learning|Süni intellekt|Çoxqatlı neyron şəbəkələrlə öyrənmə.
+LLM|Süni intellekt|Mətni emal edib yaradan böyük dil modeli.
+Dataset|Süni intellekt|Modelin öyrədildiyi məlumat toplusu.
+Prompt|Süni intellekt|Süni intellektə verilən sorğu və ya tapşırıq.
+Docker|Ümumi|Tətbiqi konteynerdə işə salan alət.
+Virtual maşın|Ümumi|Proqramla yaradılan ayrıca kompüter.
+Linux|Ümumi|Açıq mənbəli əməliyyat sistemi nüvəsi.
+Terminal|Ümumi|Əmrləri mətnlə daxil etmək pəncərəsi.
+UI/UX|Ümumi|İnterfeys və istifadə təcrübəsi.
+DevOps|Ümumi|Hazırlama və istismarı birləşdirən yanaşma.
+React|Kitabxanalar|JavaScript: komponentlərlə interfeys qurur.
+Vue|Kitabxanalar|JavaScript: sadə, mərhələli UI framework-ü.
+Angular|Kitabxanalar|TypeScript: böyük veb tətbiqlər üçün framework.
+jQuery|Kitabxanalar|JavaScript: DOM ilə işi sadələşdirir.
+Bootstrap|Kitabxanalar|CSS: hazır responsiv komponentlər.
+Tailwind CSS|Kitabxanalar|CSS: kiçik yardımçı siniflərlə dizayn.
+Express|Kitabxanalar|Node.js: minimal server framework-ü.
+Axios|Kitabxanalar|JavaScript: HTTP sorğuları göndərir.
+Three.js|Kitabxanalar|JavaScript: brauzerdə 3D qrafika.
+Chart.js|Kitabxanalar|JavaScript: diaqramlar çəkir.
+Django|Kitabxanalar|Python: tam imkanlı veb framework.
+Flask|Kitabxanalar|Python: yüngül veb framework.
+FastAPI|Kitabxanalar|Python: sürətli API yaratmaq.
+NumPy|Kitabxanalar|Python: massivlər və riyazi hesablamalar.
+Pandas|Kitabxanalar|Python: cədvəl məlumatlarının analizi.
+Matplotlib|Kitabxanalar|Python: qrafik və diaqramlar.
+TensorFlow|Kitabxanalar|Maşın öyrənməsi modelləri qurur (Google).
+PyTorch|Kitabxanalar|Dərin öyrənmə kitabxanası (Meta mənşəli).
+scikit-learn|Kitabxanalar|Python: klassik maşın öyrənməsi.
+OpenCV|Kitabxanalar|Şəkil və video emalı.
+Requests|Kitabxanalar|Python: sadə HTTP sorğuları.
+BeautifulSoup|Kitabxanalar|Python: HTML-dən məlumat çıxarır.
+Pygame|Kitabxanalar|Python: sadə 2D oyunlar.
+Flutter|Kitabxanalar|Dart: bir koddan mobil, veb, desktop tətbiqlər.
+React Native|Kitabxanalar|JavaScript: mobil tətbiqlər.
+Spring|Kitabxanalar|Java: korporativ server tətbiqləri.
+Laravel|Kitabxanalar|PHP: veb tətbiq framework-ü.
+Selenium|Kitabxanalar|Brauzeri avtomatlaşdırır və test edir.
 `.split('\n').filter(l => l.includes('|')).map(l => l.split('|'))
  .sort((a, b) => a[0].localeCompare(b[0], 'az'));
 
@@ -88,8 +202,8 @@ function render() {
     .filter(([t, c, d]) => (cat === 'Hamısı' || (cat === FAV ? fav.includes(t) : c === cat)) && fold(t + ' ' + d).includes(s))
     .sort((a, b) => fold(b[0]).includes(s) - fold(a[0]).includes(s));
   const empty = cat === FAV && !s ? 'Termini bura əlavə etmək üçün ulduza toxunun.' : 'Tapılmadı. Başqa söz yoxlayın.';
-  $('list').innerHTML = `<small>${rows.length} termin</small>` + (rows.map(([t, c, d]) =>
-    `<article><div class="top"><h2>${t}</h2><button class="star" data-t="${t}" aria-label="Seçilmiş" aria-pressed="${fav.includes(t)}">${fav.includes(t) ? '★' : '☆'}</button></div><p>${d}</p><small>${c}</small></article>`
+  $('list').innerHTML = day(s) + `<small>${rows.length} termin</small>` + (rows.map(([t, c, d]) =>
+    `<article style="--h:${hue(c)}"><div class="top"><h2>${t}</h2><button class="star" data-t="${t}" aria-label="Seçilmiş" aria-pressed="${fav.includes(t)}">${fav.includes(t) ? '★' : '☆'}</button></div><p>${d}</p><small class="tag">${c}</small></article>`
   ).join('') || `<p>${empty}</p>`);
 }
 
@@ -111,6 +225,39 @@ $('list').onclick = e => {
 };
 $('q').oninput = render;
 render();
+function hue(c) { return [...new Set(DATA.map(d => d[1]))].indexOf(c) * 40; }
+function day(s) {
+  if (s || cat !== 'Hamısı') return '';
+  const d = DATA[Math.floor(Date.now() / 864e5) % DATA.length];
+  return `<section class="day"><small>⭐ Günün termini</small><h2>${d[0]}</h2><p>${d[2]}</p></section>`;
+}
+let streak = 0, best = 0, quizOn = false;
+try { best = +localStorage.getItem('best') || 0; } catch (e) {}
+const rnd = a => a[Math.random() * a.length | 0];
+function quiz() {
+  const a = rnd(DATA), same = DATA.filter(d => d[1] === a[1]), set = new Set([a[0]]);
+  while (set.size < 4) set.add(rnd(same)[0]);
+  $('list').innerHTML = `<section class="day"><small>Ardıcıl düz: ${streak} · Rekord: ${best}</small><p>${a[2]}</p></section>` +
+    [...set].sort(() => Math.random() - .5).map(t => `<button class="opt" data-ok="${t === a[0] ? 1 : ''}">${t}</button>`).join('');
+}
+const stars = $('list').onclick;
+$('list').onclick = e => {
+  const o = e.target.closest('.opt');
+  if (!o) return stars(e);
+  const all = [...document.querySelectorAll('.opt')];
+  if (all.some(b => b.disabled)) return;
+  all.forEach(b => { b.disabled = true; if (b.dataset.ok) b.classList.add('ok'); });
+  if (o.dataset.ok) {
+    if (++streak > best) { best = streak; try { localStorage.setItem('best', best); } catch (e) {} }
+  } else { o.classList.add('no'); streak = 0; }
+  setTimeout(() => quizOn && quiz(), 1300);
+};
+$('tq').onclick = () => {
+  quizOn = !quizOn;
+  $('q').hidden = $('nav').hidden = quizOn;
+  $('tq').textContent = quizOn ? '← Lüğət' : '🎯 Özünü sına';
+  quizOn ? quiz() : render();
+};
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
